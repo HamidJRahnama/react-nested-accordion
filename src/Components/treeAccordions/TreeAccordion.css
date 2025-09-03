@@ -1,0 +1,79 @@
+.custom-accordionInAudits {
+  direction: ltr;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.custom-accordionInAudits .accordion-header {
+  background-color: #f8f9fa;
+  font-weight: bold;
+  /* padding: 0.75rem 1.25rem; */
+  cursor: pointer;
+}
+
+.custom-accordionInAudits .accordion-button {
+  background-color: #f8f9fa;
+  color: #333;
+  text-align: right;
+  padding-right: 1.5rem;
+  padding-left: 1rem;
+  justify-content: flex-end;
+}
+
+.custom-accordionInAudits .accordion-button:not(.collapsed) {
+  background-color: #e2e6ea;
+  color: #000;
+}
+
+.custom-accordionInAudits .accordion-body {
+  background-color: #fff;
+  padding: 0;
+  font-size: 0.95rem;
+  border-left: 3px solid #dee2e6; /* Move border to left side */
+  border-right: none; /* Remove right border */
+}
+
+.custom-accordionInAudits .accordion-item {
+  border: none;
+}
+
+.custom-accordionInAudits .accordion-item + .accordion-item {
+  margin-top: 0.5rem;
+  border-top: 1px solid #dee2e6;
+}
+
+/* Indent nested levels visually */
+.custom-accordionInAudits .nested-level {
+  margin-right: 1.5rem;
+}
+
+/* حذف آیکون پیش‌فرض آکاردئون بوت‌استرپ */
+.custom-accordionInAudits .accordion-button::after {
+  display: none;
+}
+
+/* اضافه کردن آیکون به کنار node_content */
+.accordion-content-with-icon {
+  position: relative;
+  padding-right: 1.5rem; /* فضای کافی برای آیکون */
+  cursor: pointer;
+}
+
+.accordion-content-with-icon::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-50%) rotate(315deg);
+  transition: transform 0.25s ease;
+}
+
+/* وقتی آکاردئون باز است، آیکون بچرخد به پایین */
+.custom-accordionInAudits .accordion-button:not(.collapsed) .accordion-content-with-icon::after {
+  transform: translateY(-50%) rotate(405deg);
+}
